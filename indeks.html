@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Spesial Valentine Miraahhh ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS & Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary-pink: #ff758c;
+            --secondary-pink: #ff7eb3;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fce4ec;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            touch-action: manipulation;
+        }
+
+        .font-romance {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Background Animasi Hati */
+        .bg-animate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #fce4ec 0%, #ffebee 100%);
+            z-index: -2;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 117, 140, 0.3);
+            pointer-events: none;
+            z-index: -1;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Card System */
+        .card {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border: 2px solid white;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+            z-index: 10;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Tombol Jokowi */
+        #btn-jokowi {
+            position: absolute;
+            transition: all 0.2s ease;
+            z-index: 20;
+            white-space: nowrap;
+        }
+
+        /* Surat Panjang */
+        .letter-box {
+            max-height: 450px;
+            overflow-y: auto;
+            text-align: left;
+            padding: 15px;
+            line-height: 1.8;
+            border-radius: 15px;
+            background: #fffafa;
+            border: 1px solid #ffe4e1;
+        }
+
+        .letter-box::-webkit-scrollbar {
+            width: 5px;
+        }
+        .letter-box::-webkit-scrollbar-thumb {
+            background: #ff758c;
+            border-radius: 10px;
+        }
+
+        .yakult-joke {
+            background: #fffde7;
+            border-left: 4px solid #fbc02d;
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 0.9em;
+            color: #5d4037;
+            font-style: italic;
+        }
+
+        .btn-main {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            color: white;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(255, 117, 140, 0.3);
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-main:active {
+            transform: scale(0.95);
+        }
+
+        /* Chat Bubble */
+        .bubble {
+            background: white;
+            border: 2px solid #ff758c;
+            border-radius: 15px;
+            padding: 8px 15px;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: #ff4081;
+        }
+
+        .bubble:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            margin-left: -10px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: white transparent;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center">
+
+    <div class="bg-animate"></div>
+    <div id="heart-spawn"></div>
+
+    <!-- TAHAP 1: VALIDASI NAMA -->
+    <div id="card1" class="card active">
+        <h1 class="text-2xl font-bold text-pink-600 mb-2">Halo Cantik! ❤️</h1>
+        <p class="text-gray-600 mb-6">Tunggu sebentar, ini benar halaman milik...</p>
+        <div class="bg-pink-100 p-4 rounded-2xl mb-8">
+            <span class="text-xl font-bold text-pink-700">Amirrah Jusuf?</span>
+        </div>
+        <button onclick="goTo(2)" class="btn-main w-full">IYA, Itu Aku! ✨</button>
+    </div>
+
+    <!-- TAHAP 2: PERTANYAAN JEBAKAN -->
+    <div id="card2" class="card">
+        <h2 class="text-xl font-bold text-gray-700 mb-2">Buktikan Dulu! 🤨</h2>
+        <p class="text-gray-500 text-sm mb-6">Siapa nama lelaki favoritmu?</p>
+        
+        <div class="mb-4">
+            <div id="cat-bubble" class="bubble opacity-0">Jangan pilih dia! 😾</div>
+            <img id="cat-img" src="https://media.giphy.com/media/BBNYBoYa5VwtO/giphy.gif" 
+                 class="w-24 h-24 mx-auto rounded-full border-4 border-pink-200">
+        </div>
+
+        <!-- Container Tombol yang Luas -->
+        <div id="game-container" class="relative h-48 w-full flex items-center justify-center">
+            <!-- Tombol Cristo (Tetap di Tengah) -->
+            <button onclick="celebrate()" class="btn-main z-30" style="background: #4a90e2;">
+                Cristo ❤️
+            </button>
+
+            <!-- Tombol Jokowi (Si Lari) -->
+            <button id="btn-jokowi" 
+                    onmouseover="moveButton()" 
+                    ontouchstart="moveButton()" 
+                    class="bg-gray-200 text-gray-500 font-bold py-2 px-6 rounded-full">
+                Jokowi
+            </button>
+        </div>
+    </div>
+
+    <!-- TAHAP 3: SURAT PANJANG -->
+    <div id="card3" class="card" style="max-width: 500px;">
+        <h1 class="text-3xl font-romance text-pink-600 mb-4">Happy Valentine Miwrahhh! 💌</h1>
+        
+        <div class="letter-box text-gray-700">
+            <p>Helowww wanita kesayanganku!</p>
+            <p>Selamat hari kasih sayang ya buat kamu yang paling cantik, paling manis, dan paling sering bikin aku gemes sendiri. Lewat web sederhana ini, aku pengen kasih tau sesuatu yang mungkin jarang aku ungkapin secara panjang lebar.</p>
+            
+            <p>Makasih ya udah jadi pacar yang luar biasa baik selama setahun lebih ini. Aku bersyukur banget sama Tuhan karena udah kirim kamu ke hidup aku. Makasih udah sabar ngadepin semua tingkah aku, makasih udah mau dengerin curhatan aku, dan makasih udah lalui segala sesuatu yang indah (dan kadang ajaib) bareng-bareng.</p>
+            
+            <div class="yakult-joke">
+                "Jujur ya sayang, walaupun kamu itu pendek dan kalau jalan udah kayak <b>botol Yakult berjalan</b> 🍼... tapi justru itu yang bikin kamu spesial. Kamu itu wanita paling lucu dan paling aku sayang di dunia ini."
+            </div>
+
+            <p>Aku tau kita gak selalu mulus, kadang ada debat-debat kecil, tapi itu semua malah bikin aku makin sayang sama kamu. Kamu itu penyemangat aku. Cuma liat notif dari kamu aja udah bisa bikin mood aku balik lagi.</p>
+            
+            <p>Di hari Valentine ini, aku mau janji untuk terus berusaha jadi yang terbaik buat kamu. Aku pengen kita terus tumbuh bareng, sukses bareng, dan bikin lebih banyak kenangan seru lagi di tahun-tahun ke depan.</p>
+            
+            <p>Jangan pernah ngerasa sendirian ya, karena ada aku yang bakal selalu ada di belakang kamu buat dukung apapun yang kamu lakuin. I love you so much, Miraahhh. Lebih dari yang bisa kata-kata ini jelasin.</p>
+            
+            <div class="mt-6 text-right">
+                <p class="font-bold text-pink-500">Peluk dan Cium,</p>
+                <p class="font-hand text-2xl">Cristo</p>
+            </div>
+        </div>
+
+        <button onclick="location.reload()" class="mt-6 text-pink-400 text-sm font-bold underline">Baca Lagi? ❤️</button>
+    </div>
+
+    <script>
+        // --- NAVIGASI ---
+        function goTo(cardNum) {
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            document.getElementById('card' + cardNum).classList.add('active');
+        }
+
+        // --- LOGIKA TOMBOL LARI ---
+        let attempt = 0;
+        const catMessages = [
+            "Hayo mau pilih siapa? 😾",
+            "Ih kok mau klik Jokowi? 😿",
+            "Jahat banget sih... 😭",
+            "Aku nangis beneran nih! 😫",
+            "Pilih Cristo aja pliss... ❤️"
+        ];
+        
+        const catGifs = [
+            "https://media.giphy.com/media/BBNYBoYa5VwtO/giphy.gif", // Biasa
+            "https://media.giphy.com/media/VbnUQpnihPSIgIXuZv/giphy.gif", // Sedih
+            "https://media.giphy.com/media/d2lcHJTG5Tscg/giphy.gif", // Nangis
+            "https://media.giphy.com/media/ISOckXUybVfQ4/giphy.gif" // Galau
+        ];
+
+        function moveButton() {
+            const btn = document.getElementById('btn-jokowi');
+            const container = document.getElementById('game-container');
+            const bubble = document.getElementById('cat-bubble');
+            const catImg = document.getElementById('cat-img');
+
+            // Hitung batas area lari agar tidak keluar container
+            const maxX = container.clientWidth - btn.clientWidth;
+            const maxY = container.clientHeight - btn.clientHeight;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+
+            // Efek Kucing
+            attempt++;
+            bubble.style.opacity = '1';
+            bubble.innerText = catMessages[Math.min(attempt, catMessages.length - 1)];
+            
+            if (attempt % 2 === 0) {
+                catImg.src = catGifs[Math.min(Math.floor(attempt/2), catGifs.length - 1)];
+            }
+        }
+
+        // --- SELESAI & SELEBRASI ---
+        function celebrate() {
+            goTo(3);
+            const duration = 5 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff758c', '#ffffff']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff758c', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // --- BACKGROUND HATI ---
+        function spawnHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.getElementById('heart-spawn').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(spawnHeart, 400);
+
+        // Inisialisasi posisi tombol Jokowi agar tidak menimpa Cristo di awal
+        window.onload = () => {
+            const btn = document.getElementById('btn-jokowi');
+            btn.style.left = '10px';
+            btn.style.top = '10px';
+        };
+    </script>
+</body>
+</html>
